@@ -1,0 +1,9 @@
+{
+  "_captured_at": "2026-11-29T08:30:58Z",
+  "_captured_run_id": "r_6890900308c242d3a706b834eb29e14f",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": ["The data set WORK.HMEQ has 40 observations and 13 variables.", "NOTE: PROC CONTENTS data=WORK.HMEQ", "NOTE: PROC SGPLOT data=WORK.HMEQ"],
+  "log_does_not_contain": ["ERROR:", "[JENNER-ERROR"],
+  "diagnostics": {"parse_warnings": [], "runtime_warnings": []}
+}

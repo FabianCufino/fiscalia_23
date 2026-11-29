@@ -1,0 +1,78 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Codigo SAS 9.4*/
+5
+6          /* bundle: the original reads data/hmeq.csv through FILENAME URL + PROC IMPORT;
+7             here a 40-row sample of that file is read inline so the run is self-contained */
+8          data HMEQ;
+9          	infile datalines dsd dlm=',' truncover;
+10         	length REASON $7 JOB $7;
+11         	input BAD LOAN MORTDUE VALUE REASON $ JOB $ YOJ DEROG DELINQ CLAGE NINQ CLNO DEBTINC;
+12         datalines;
+53         ;
+54         run;
+NOTE: DATA WORK.HMEQ
+
+NOTE: Processing inline DATALINES (40 lines)
+
+NOTE: The data set WORK.HMEQ has 40 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+55
+56
+57         /* con proc contents podemos revisar la metadata de tablas SAS*/
+58         proc contents data= work.hmeq out=hmeq_metadata;
+59
+60
+61         /* analisis exploratorio*/
+62         ods graphics / reset width=6.4in height=4.8in imagemap;
+63
+64
+65         /* analisis univariado*/
+66
+67         /*Frecuencia "BAD"*/
+68         proc sgplot data=WORK.HMEQ;
+NOTE: PROC CONTENTS data=WORK.HMEQ
+
+NOTE: The data set WORK.HMEQ_METADATA has 13 observations and 41 variables.
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=6.4in, height=4.8in, format=SVG).
+69         	title height=14pt "Frecuencia variable ""BAD""";
+70         	vbar BAD / fillattrs=(color=CX33A3FF transparency=0.5) datalabel
+71         		fillType=gradient dataskin=sheen;
+72         	yaxis grid;
+73         run;
+NOTE: PROC SGPLOT data=WORK.HMEQ
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+74
+75
+76         /*relación entre el valor del inmueble y monto adeudado*/
+77         proc sgplot data=WORK.HMEQ;
+78         	title height=14pt "Relación entre Valor del inmueble (Value) y monto adeudado de hipoteca(MortDue)";
+79         	reg x=MORTDUE y=VALUE / nomarkers;
+80         	scatter x=MORTDUE y=VALUE / markerattrs=(size=4);
+81         	xaxis grid;
+82         	yaxis grid;
+83         run;
+NOTE: PROC SGPLOT data=WORK.HMEQ
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot1.svg
+84
+85
+86         /* Box plot monto solicitud del prestamo (LOAN) x razón*/
+87         proc sgplot data=WORK.HMEQ;
+88         	title height=11pt "Box plot monto solicitud del prestamo (LOAN) x razón";
+89         	footnote2 justify=left height=12pt "diamante = promedio";
+90         	vbox LOAN / category=REASON boxwidth=0.3 fillattrs=(color=CX2C8AD6
+91         		transparency=0.25) capshape=line;
+92         	yaxis grid;
+93         run;
+NOTE: PROC SGPLOT data=WORK.HMEQ
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot2.svg
+
